@@ -1,7 +1,20 @@
-/config
+﻿/config
 /wg0.conf
 /wg0.json
 /src/node_modules
 .DS_Store
 *.swp
 .idea
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local Docker data
+docker-data/
+backups/
+
+# Logs and temporary files
+*.log
+*.tmp
