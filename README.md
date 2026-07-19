@@ -49,8 +49,8 @@ To automatically install & run wg-easy, simply run:
   docker run -d \
   --name=amnezia-wg-easy \
   -e LANG=en \
-  -e WG_HOST=<🚨YOUR_SERVER_IP> \
-  -e PASSWORD_HASH=<🚨YOUR_ADMIN_PASSWORD_HASH> \
+  -e WG_HOST=<рџљЁYOUR_SERVER_IP> \
+  -e PASSWORD_HASH=<рџљЁYOUR_ADMIN_PASSWORD_HASH> \
   -e PORT=51821 \
   -e WG_PORT=51820 \
   -v ~/.amnezia-wg-easy:/etc/wireguard \
@@ -62,19 +62,19 @@ To automatically install & run wg-easy, simply run:
   --sysctl="net.ipv4.ip_forward=1" \
   --device=/dev/net/tun:/dev/net/tun \
   --restart unless-stopped \
-  ghcr.io/w0rng/amnezia-wg-easy
+  ghcr.io/leric1977/amnezia-wg-easy-custom:latest
 ```
 
-> 💡 Replace `YOUR_SERVER_IP` with your WAN IP, or a Dynamic DNS hostname.
+> рџ’Ў Replace `YOUR_SERVER_IP` with your WAN IP, or a Dynamic DNS hostname.
 >
-> 💡 Replace `YOUR_ADMIN_PASSWORD_HASH` with a bcrypt password hash to log in on the Web UI.
+> рџ’Ў Replace `YOUR_ADMIN_PASSWORD_HASH` with a bcrypt password hash to log in on the Web UI.
 > See [How_to_generate_an_bcrypt_hash.md](./How_to_generate_an_bcrypt_hash.md) for know how generate the hash.
 
 The Web UI will now be available on `http://0.0.0.0:51821`.
 
 The Prometheus metrics will now be available on `http://0.0.0.0:51821/metrics`. Grafana dashboard [21733](https://grafana.com/grafana/dashboards/21733-wireguard/)
 
-> 💡 Your configuration files will be saved in `~/.amnezia-wg-easy`
+> рџ’Ў Your configuration files will be saved in `~/.amnezia-wg-easy`
 
 ## Options
 
@@ -109,15 +109,15 @@ These options can be configured by setting environment variables using `-e KEY="
 | `UI_ENABLE_SORT_CLIENTS`      | `false`           | `true`                         | Enable UI sort clients by name                                                                                                                                                                                           |
 | `ENABLE_PROMETHEUS_METRICS`   | `false`           | `true`                         | Enable Prometheus metrics `http://0.0.0.0:51821/metrics` and `http://0.0.0.0:51821/metrics/json`                                                                                                                         |
 | `PROMETHEUS_METRICS_PASSWORD` | -                 | `$2y$05$Ci...`                 | If set, Basic Auth is required when requesting metrics. See [How to generate an bcrypt hash.md]("https://github.com/wg-easy/wg-easy/blob/master/How_to_generate_an_bcrypt_hash.md") for know how generate the hash.      |
-| `JC`                          | `random`          | `5`                            | Junk packet count — number of packets with random data that are sent before the start of the session.                                                                                                                    |
-| `JMIN`                        | `50`              | `25`                           | Junk packet minimum size — minimum packet size for Junk packet. That is, all randomly generated packets will have a size no smaller than Jmin.                                                                           |
-| `JMAX`                        | `1000`            | `250`                          | Junk packet maximum size — maximum size for Junk packets.                                                                                                                                                                |
-| `S1`                          | `random`          | `75`                           | Init packet junk size — the size of random data that will be added to the init packet, the size of which is initially fixed.                                                                                             |
-| `S2`                          | `random`          | `75`                           | Response packet junk size — the size of random data that will be added to the response packet, the size of which is initially fixed.                                                                                     |
-| `H1`                          | `random`          | `1234567891`                   | Init packet magic header — the header of the first byte of the handshake. Must be < uint_max.                                                                                                                            |
-| `H2`                          | `random`          | `1234567892`                   | Response packet magic header — header of the first byte of the handshake response. Must be < uint_max.                                                                                                                   |
-| `H3`                          | `random`          | `1234567893`                   | Underload packet magic header — UnderLoad packet header. Must be < uint_max.                                                                                                                                             |
-| `H4`                          | `random`          | `1234567894`                   | Transport packet magic header — header of the packet of the data packet. Must be < uint_max.                                                                                                                             |
+| `JC`                          | `random`          | `5`                            | Junk packet count вЂ” number of packets with random data that are sent before the start of the session.                                                                                                                    |
+| `JMIN`                        | `50`              | `25`                           | Junk packet minimum size вЂ” minimum packet size for Junk packet. That is, all randomly generated packets will have a size no smaller than Jmin.                                                                           |
+| `JMAX`                        | `1000`            | `250`                          | Junk packet maximum size вЂ” maximum size for Junk packets.                                                                                                                                                                |
+| `S1`                          | `random`          | `75`                           | Init packet junk size вЂ” the size of random data that will be added to the init packet, the size of which is initially fixed.                                                                                             |
+| `S2`                          | `random`          | `75`                           | Response packet junk size вЂ” the size of random data that will be added to the response packet, the size of which is initially fixed.                                                                                     |
+| `H1`                          | `random`          | `1234567891`                   | Init packet magic header вЂ” the header of the first byte of the handshake. Must be < uint_max.                                                                                                                            |
+| `H2`                          | `random`          | `1234567892`                   | Response packet magic header вЂ” header of the first byte of the handshake response. Must be < uint_max.                                                                                                                   |
+| `H3`                          | `random`          | `1234567893`                   | Underload packet magic header вЂ” UnderLoad packet header. Must be < uint_max.                                                                                                                                             |
+| `H4`                          | `random`          | `1234567894`                   | Transport packet magic header вЂ” header of the packet of the data packet. Must be < uint_max.                                                                                                                             |
 
 > If you change `WG_PORT`, make sure to also change the exposed port.
 
@@ -128,7 +128,7 @@ To update to the latest version, simply run:
 ```bash
 docker stop amnezia-wg-easy
 docker rm amnezia-wg-easy
-docker pull ghcr.io/w0rng/amnezia-wg-easy
+docker pull ghcr.io/leric1977/amnezia-wg-easy-custom:latest
 ```
 
 And then run the `docker run -d \ ...` command above again.

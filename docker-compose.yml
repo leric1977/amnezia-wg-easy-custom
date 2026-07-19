@@ -1,31 +1,23 @@
-volumes:
-  etc_wireguard:
-
 services:
   amnezia-wg-easy:
-    build:
-      context: .
-      dockerfile: Dockerfile
-
-    image: ghcr.io/leric1977/amnezia-wg-easy-custom:latest
+    image: "ghcr.io/leric1977/amnezia-wg-easy-custom:${IMAGE_TAG:-latest}"
     container_name: amnezia-wg-easy
 
     env_file:
       - .env
 
     volumes:
-      - etc_wireguard:/etc/wireguard
+      - "${CONFIG_DIR:-./config}:/etc/wireguard"
 
     ports:
-      - "${WG_PORT}:${WG_PORT}/udp"
-      - "${PORT}:${PORT}/tcp"
+      - "${WG_PORT:-51820}:${WG_PORT:-51820}/udp"
+      - "${PORT:-51821}:${PORT:-51821}/tcp"
 
     restart: unless-stopped
 
     cap_add:
       - NET_ADMIN
       - SYS_MODULE
-      # - NET_RAW # Uncomment if using Podman
 
     sysctls:
       - net.ipv4.ip_forward=1
